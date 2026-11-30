@@ -19,10 +19,11 @@ import {
   FaPlus, 
   FaTerminal, 
   FaCheckCircle, 
-  FaExclamationTriangle, 
   FaClock, 
   FaFilter,
-  FaSpinner
+  FaSpinner,
+  FaUser,
+  FaCode
 } from "react-icons/fa";
 
 export default function WarRoomPage() {
@@ -68,9 +69,8 @@ export default function WarRoomPage() {
         title: issue.title,
         category: issue.category,
         description: issue.description,
-        codeSnippet: issue.errorTrace || "",
-        reproductionSteps: issue.reproductionSteps || "",
-        author: issue.author || "War Room Engineer",
+        codeSnippet: issue.codeSnippet || "",
+        author: issue.username || "War Room Engineer",
         createdAt: serverTimestamp(),
         originalWarRoomId: issue.id,
       });
@@ -108,7 +108,7 @@ export default function WarRoomPage() {
                 The <span style={{ color: Theme.primary }}>War Room</span>
               </h1>
               <p className="text-sm md:text-base text-neutral-400 max-w-2xl font-light">
-                Active technical roadblocks submitted by developers. Inspect error traces, collaborate on fixes, or dispatch your own.
+                Active technical roadblocks submitted by developers. Inspect code workspaces, collaborate on fixes, or dispatch your own.
               </p>
             </div>
 
@@ -181,12 +181,12 @@ export default function WarRoomPage() {
 
                   {/* Card Top Metadata */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800/80 pb-4">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <span className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-amber-400 font-mono text-xs font-bold">
-                        {issue.category}
+                        {issue.category || "General"}
                       </span>
-                      <span className="px-2.5 py-1 rounded bg-red-950/40 border border-red-900/50 text-red-400 font-mono text-xs flex items-center gap-1">
-                        <FaExclamationTriangle className="text-[10px]" /> {issue.severity}
+                      <span className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-neutral-300 font-mono text-xs flex items-center gap-1.5">
+                        <FaUser className="text-amber-400 text-[10px]" /> {issue.username || "Anonymous Dev"}
                       </span>
                     </div>
 
@@ -219,14 +219,14 @@ export default function WarRoomPage() {
                     </p>
                   </div>
 
-                  {/* Error Trace Display */}
-                  {issue.errorTrace && (
+                  {/* Code Workspace Display */}
+                  {issue.codeSnippet && (
                     <div className="flex flex-col gap-1.5">
-                      <span className="text-xs font-mono text-red-400 font-semibold flex items-center gap-1.5">
-                        <FaTerminal className="text-[11px]" /> Stack Trace Log
+                      <span className="text-xs font-mono text-amber-400 font-semibold flex items-center gap-1.5">
+                        <FaCode className="text-[11px]" /> Code Workspace
                       </span>
-                      <pre className="bg-neutral-950 border border-neutral-800 rounded-lg p-4 font-mono text-xs text-red-300 overflow-x-auto whitespace-pre-wrap max-h-48">
-                        {issue.errorTrace}
+                      <pre className="bg-neutral-950 border border-neutral-800 rounded-lg p-4 font-mono text-xs text-amber-200 overflow-x-auto whitespace-pre-wrap max-h-48">
+                        {issue.codeSnippet}
                       </pre>
                     </div>
                   )}

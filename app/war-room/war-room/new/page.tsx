@@ -60,7 +60,10 @@ export default function NewWarRoomIssuePage() {
       // Push document to Firestore collection
       await addDoc(collection(db, "war_room_issues"), payload);
 
-      // Redirect back to the War Room queue after successful publish
+      // Force Next.js router cache refresh so the War Room queue updates instantly
+      router.refresh();
+      
+      // Redirect back to the War Room queue
       router.push("/war-room");
     } catch (err: any) {
       console.error("Error publishing to War Room:", err);
